@@ -1,0 +1,177 @@
+╔════════════════════════════════════════════════════════════╗
+║                                                            ║
+║   🔧 RÉSOLUTION DE L'ERREUR "Failed query"                ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+
+❌ PROBLÈME
+═══════════════════════════════════════════════════════════
+
+Vous obtenez l'erreur "Failed query" lors de l'inscription ou connexion.
+
+Cause : Le schéma de la base de données n'a pas été appliqué après la mise à jour.
+
+
+✅ SOLUTION RAPIDE (Windows)
+═══════════════════════════════════════════════════════════
+
+1️⃣  FERMEZ le serveur (Ctrl+C dans la console)
+
+2️⃣  DOUBLE-CLIQUEZ sur reset-db.bat
+     → Confirmez avec "O"
+     → Attendez la fin (1-2 minutes)
+
+3️⃣  LANCEZ start-windows.bat
+     → Le serveur redémarre
+
+4️⃣  CRÉEZ UN NOUVEAU COMPTE ENSEIGNANT
+     → Allez sur http://localhost:3000/register
+     → Choisissez "Enseignant"
+     → Remplissez le formulaire
+     → NOTEZ le code d'invitation (ex: FAB-A3B7K2)
+
+5️⃣  CRÉEZ DES ÉLÈVES
+     → Allez sur http://localhost:3000/register
+     → Choisissez "Élève"
+     → Entrez le code d'invitation de l'enseignant
+
+
+⚠️  IMPORTANT
+═══════════════════════════════════════════════════════════
+
+• Toutes les données seront SUPPRIMÉES
+• Les anciens comptes (admin@fables.tn, prof@fables.tn) N'EXISTENT PLUS
+• Vous devez créer de NOUVEAUX comptes
+• C'est normal : la v2.0 a une architecture différente
+
+
+📋 ÉTAPES DÉTAILLÉES
+═══════════════════════════════════════════════════════════
+
+1. RÉINITIALISER LA BASE
+   
+   Windows : Double-cliquez sur reset-db.bat
+   Linux/Mac : ./reset-db.sh
+   
+   → La base est vidée et recréée
+   → Le schéma est appliqué
+   → Les badges et bannières sont chargés
+
+
+2. DÉMARRER LE SERVEUR
+   
+   Windows : start-windows.bat
+   Linux/Mac : ./install.sh
+   
+   → Le serveur démarre sur http://localhost:3000
+
+
+3. CRÉER UN ENSEIGNANT
+   
+   → http://localhost:3000/register
+   → Rôle : Enseignant
+   → Nom : Votre nom
+   → Email : votre@email.com
+   → Mot de passe : votre_mot_de_passe
+   → Cliquez "S'inscrire"
+   
+   → Vous êtes redirigé vers /dashboard
+   → NOTEZ VOTRE CODE D'INVITATION (ex: FAB-A3B7K2)
+   → Ce code est UNIQUE et permet aux élèves de s'inscrire
+
+
+4. CRÉER DES ÉLÈVES
+   
+   → http://localhost:3000/register (autre navigateur)
+   → Rôle : Élève
+   → Nom : Nom de l'élève
+   → Email : eleve@email.com
+   → Mot de passe : mot_de_passe
+   → Niveau : 3ème, 4ème, 5ème ou 6ème année
+   → CODE D'INVITATION : Entrez le code de l'enseignant
+   → Cliquez "S'inscrire"
+   
+   → L'élève est automatiquement lié à l'enseignant
+   → Il verra uniquement les fables de cet enseignant
+
+
+5. CRÉER UNE FABLE (enseignant)
+   
+   → Connectez-vous avec le compte enseignant
+   → Allez sur /dashboard
+   → Cliquez "+ Nouvelle fable"
+   → Titre : "Le Corbeau et le Renard"
+   → Auteur : "Jean de La Fontaine"
+   → Image : (optionnel) uploadez une image
+   → Contenu : Collez le texte de la fable
+   → Morale : (optionnel)
+   → Cochez "Générer des exercices automatiquement"
+   → Cliquez "Créer la fable"
+   
+   → La fable est créée avec 15-20 exercices !
+
+
+6. FAIRE DES EXERCICES (élève)
+   
+   → Connectez-vous avec le compte élève
+   → Allez sur /dashboard
+   → Consultez vos objectifs hebdomadaires
+   → Allez sur /fables
+   → Cliquez sur la fable
+   → Lisez la fable
+   → Cliquez sur un exercice
+   → Répondez aux questions
+   → Gagnez des XP et débloquez des badges !
+
+
+🎯 VÉRIFICATION
+═══════════════════════════════════════════════════════════
+
+Après la réinitialisation, vérifiez que tout fonctionne :
+
+✓ L'inscription enseignant fonctionne
+✓ Vous recevez un code d'invitation
+✓ L'inscription élève avec le code fonctionne
+✓ La création de fable fonctionne
+✓ Les exercices sont générés
+✓ L'élève peut faire les exercices
+✓ Les XP sont attribués
+✓ Les badges sont débloqués
+
+
+🔍 COMMANDES MANUELLES (si reset-db.bat échoue)
+═══════════════════════════════════════════════════════════
+
+Ouvrez PowerShell et exécutez :
+
+  $env:PGPASSWORD="postgres"
+  psql -U postgres -h 127.0.0.1 -c "DROP DATABASE IF EXISTS fables_db;"
+  psql -U postgres -h 127.0.0.1 -c "CREATE DATABASE fables_db;"
+  npx drizzle-kit push
+  npx tsx src/db/seed.ts
+
+Puis lancez :
+
+  start-windows.bat
+
+
+📞 SUPPORT
+═══════════════════════════════════════════════════════════
+
+Documentation complète :
+  • README-V2.md — Guide complet de la v2.0
+  • DEPANNAGE.md — Guide de dépannage détaillé
+  • CHANGELIST.md — Liste des changements
+
+Si le problème persiste :
+  1. Vérifiez que PostgreSQL est démarré
+  2. Vérifiez que le fichier .env existe
+  3. Consultez les logs dans la console
+  4. Réessayez la réinitialisation
+
+
+🎉 BONNE UTILISATION !
+═══════════════════════════════════════════════════════════
+
+Fables & Savoir v2.0 — Plateforme éducative révisée
+Pour les écoles primaires tunisiennes 📚✨

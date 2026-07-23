@@ -1,0 +1,110 @@
+╔════════════════════════════════════════════════════════════╗
+║                                                            ║
+║   📖 FABLES & SAVOIR v2.0 — DÉMARRAGE RAPIDE             ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+
+🚀 DÉMARRAGE EN 3 ÉTAPES
+═══════════════════════════════════════════════════════════
+
+1️⃣  DÉMARRER LA PLATEFORME
+   
+   Windows : Double-cliquez sur start-windows.bat
+   Linux/Mac : ./install.sh
+
+   → Le serveur démarre sur http://localhost:3000
+
+
+2️⃣  CRÉER UN COMPTE ENSEIGNANT
+   
+   → Allez sur http://localhost:3000/register
+   → Choisissez "Enseignant"
+   → Remplissez le formulaire
+   → Vous recevez un CODE D'INVITATION (ex: FAB-A3B7K2)
+   → Notez ce code !
+
+
+3️⃣  CRÉER DES ÉLÈVES
+   
+   → Allez sur http://localhost:3000/register
+   → Choisissez "Élève"
+   → Entrez le CODE D'INVITATION de l'enseignant
+   → L'élève est automatiquement lié à cet enseignant
+
+
+📚 UTILISATION
+═══════════════════════════════════════════════════════════
+
+POUR L'ENSEIGNANT :
+───────────────────
+1. Connectez-vous sur /dashboard
+2. Cliquez sur "+ Nouvelle fable"
+3. Uploadez une image (optionnel)
+4. Écrivez le contenu de la fable
+5. Cochez "Générer des exercices automatiquement"
+6. La fable est créée avec 15-20 exercices !
+7. Partagez votre code d'invitation avec vos élèves
+
+POUR L'ÉLÈVE :
+──────────────
+1. Connectez-vous sur /dashboard
+2. Consultez vos objectifs hebdomadaires
+3. Allez sur /fables pour voir les fables de votre enseignant
+4. Lisez une fable, faites les exercices
+5. Gagnez des XP, débloquez des badges
+6. Grimpez dans le classement !
+
+
+🎯 FONCTIONNALITÉS CLÉS
+═══════════════════════════════════════════════════════════
+
+✅ Code d'invitation unique par enseignant
+✅ Upload d'images pour les fables
+✅ 8 catégories d'exercices
+✅ Génération automatique OU manuelle
+✅ Objectifs hebdomadaires (4 par semaine)
+✅ 12 badges + 6 bannières
+✅ Classement en temps réel
+✅ Isolation des données par enseignant
+
+
+📊 STATISTIQUES
+═══════════════════════════════════════════════════════════
+
+• 2 rôles : Enseignant, Élève
+• 8 types d'exercices
+• 12 badges débloquables
+• 6 bannières à obtenir
+• 4 objectifs par semaine
+• 0 fables par défaut (à créer par les enseignants)
+
+
+🔧 COMMANDES UTILES
+═══════════════════════════════════════════════════════════
+
+Démarrer :
+  Windows : start-windows.bat
+  Linux/Mac : ./install.sh
+
+Mode développement :
+  npx tsx src/db/init.ts dev
+
+Réinitialiser la base :
+  psql -U postgres -c "DROP DATABASE IF EXISTS fables_db;"
+  start-windows.bat
+
+
+📞 SUPPORT
+═══════════════════════════════════════════════════════════
+
+Documentation complète : README-V2.md
+Guide d'installation : INSTALL.md
+Liste des changements : CHANGELIST.md
+
+
+🎉 BONNE UTILISATION !
+═══════════════════════════════════════════════════════════
+
+Fables & Savoir v2.0 — Plateforme éducative révisée
+Pour les écoles primaires tunisiennes 📚✨
+

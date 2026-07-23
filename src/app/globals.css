@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+html, body {
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Fun animated background */
+.fable-bg {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.15), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(99, 102, 241, 0.12), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(236, 72, 153, 0.1), transparent 50%);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float { animation: float 3s ease-in-out infinite; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.wiggle { animation: wiggle 0.5s ease-in-out infinite; }
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop 0.4s ease-out; }
+
+@keyframes shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shine {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background-size: 200% 100%;
+  animation: shine 2s infinite;
+}
+
+.fable-text {
+  font-family: "Georgia", "Times New Roman", serif;
+  line-height: 1.9;
+  font-size: 1.125rem;
+}
+
+.fable-text p { margin-bottom: 0.75rem; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* Drag and drop */
+.drag-item { cursor: grab; user-select: none; transition: transform 0.15s, box-shadow 0.15s; }
+.drag-item:active { cursor: grabbing; transform: scale(1.03); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.drag-item.dragging { opacity: 0.4; }
+.drop-zone.drag-over { background: #e0e7ff; border-color: #6366f1; }

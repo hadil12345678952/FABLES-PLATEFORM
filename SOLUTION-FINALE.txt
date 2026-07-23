@@ -1,0 +1,177 @@
+╔════════════════════════════════════════════════════════════╗
+║                                                            ║
+║   🛠️  SOLUTION FINALE — Erreur "Failed query"             ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+
+❌ VOTRE PROBLÈME
+═══════════════════════════════════════════════════════════
+
+Erreur : "Failed query: select ... from users ..."
+Code : 42P01 (table n'existe pas) ou 42703 (colonne manquante)
+
+Cause : Le schéma de la base de données n'a PAS été appliqué.
+
+
+✅ SOLUTION EN 4 ÉTAPES (Windows PowerShell)
+═══════════════════════════════════════════════════════════
+
+ÉTAPE 1 : ARRÊTEZ LE SERVEUR
+────────────────────────────
+Dans la console où tourne npm run dev :
+  → Appuyez sur Ctrl+C
+
+
+ÉTAPE 2 : LANCEZ LE SCRIPT DE RÉPARATION
+────────────────────────────────────────
+1. Ouvrez PowerShell
+2. Naviguez vers le dossier du projet :
+   
+   cd "D:\fablio v2"
+
+3. Exécutez le script :
+   
+   .\fix-all.ps1
+
+4. Suivez les instructions à l'écran :
+   → Confirmez la suppression avec "O"
+   → Attendez la fin (2-3 minutes)
+
+
+ÉTAPE 3 : RELANCEZ LE SERVEUR
+─────────────────────────────
+   .\start-windows.bat
+
+
+ÉTAPE 4 : CRÉEZ DE NOUVEAUX COMPTES
+───────────────────────────────────
+1. Ouvrez http://localhost:3000/register
+
+2. Créez un ENSEIGNANT :
+   → Rôle : Enseignant
+   → Nom : Votre nom
+   → Email : votre@email.com
+   → Mot de passe : votre choix
+   → NOTEZ LE CODE D'INVITATION (ex: FAB-A3B7K2)
+
+3. Créez des ÉLÈVES (autre navigateur) :
+   → Rôle : Élève
+   → Entrez le CODE D'INVITATION de l'enseignant
+   → L'élève est automatiquement lié
+
+
+🔍 SI LE SCRIPT ÉCHOUE
+═══════════════════════════════════════════════════════════
+
+Essayez les commandes manuelles dans PowerShell :
+
+  cd "D:\fablio v2"
+  
+  $env:PGPASSWORD="postgres"
+  
+  psql -U postgres -h 127.0.0.1 -c "DROP DATABASE IF EXISTS fables_db;"
+  
+  psql -U postgres -h 127.0.0.1 -c "CREATE DATABASE fables_db;"
+  
+  npx drizzle-kit push
+  
+  npx tsx src/db/seed.ts
+  
+  .\start-windows.bat
+
+
+🎯 VÉRIFICATION
+═══════════════════════════════════════════════════════════
+
+Après la réparation, testez :
+
+✓ Allez sur http://localhost:3000/register
+✓ Choisissez "Enseignant"
+✓ Remplissez le formulaire
+✓ Cliquez "S'inscrire"
+✓ Vous devez être redirigé vers /dashboard
+✓ Vous voyez votre CODE D'INVITATION
+
+Si ça fonctionne → La réparation a réussi !
+Si ça échoue → Regardez les logs dans la console
+
+
+📋 POURQUOI CETTE ERREUR ?
+═══════════════════════════════════════════════════════════
+
+La v2.0 a changé le schéma de la base :
+
+NOUVELLES COLONNES :
+  • users.teacherId
+  • users.invitationCode
+  • users.fablesReadCount
+  • users.exercisesCompletedCount
+  • fables.teacherId (remplace createdBy)
+  • exercises.orderIndex
+
+COLONNES SUPPRIMÉES :
+  • users.classId
+  • users.schoolId
+  • fables.createdBy
+  • exercises.skill
+
+NOUVELLES TABLES :
+  • weeklyGoals
+  • banners
+  • userBanners
+  • uploads
+
+Votre base locale a encore l'ANCIENNE structure.
+Le script fix-all.ps1 va :
+  1. Supprimer l'ancienne base
+  2. Créer une nouvelle base vide
+  3. Appliquer le NOUVEAU schéma
+  4. Charger les badges et bannières
+
+
+⚠️  IMPORTANT
+═══════════════════════════════════════════════════════════
+
+• Toutes les données seront SUPPRIMÉES
+• Les anciens comptes N'EXISTENT PLUS
+• Vous devez créer de NOUVEAUX comptes
+• C'est NORMAL : la v2.0 a une architecture différente
+
+
+🔧 AUTRES ERREURS POSSIBLES
+═══════════════════════════════════════════════════════════
+
+Erreur : "password authentication failed"
+Solution : Le mot de passe PostgreSQL n'est pas "postgres"
+  → Ouvrez pgAdmin ou psql
+  → Connectez-vous avec votre mot de passe actuel
+  → Exécutez : ALTER USER postgres WITH PASSWORD 'postgres';
+
+Erreur : "connection refused"
+Solution : PostgreSQL n'est pas démarré
+  → Services Windows → postgresql-x64-* → Démarrer
+
+Erreur : "permission denied"
+Solution : PowerShell n'a pas les droits
+  → Clic droit sur PowerShell → Exécuter en tant qu'administrateur
+
+
+📞 SUPPORT
+═══════════════════════════════════════════════════════════
+
+Documentation :
+  • README-V2.md — Guide complet
+  • DEPANNAGE.md — Guide de dépannage
+  • CHANGELIST.md — Liste des changements
+
+Si le problème persiste après fix-all.ps1 :
+  1. Copiez les logs de la console
+  2. Notez le code d'erreur PostgreSQL
+  3. Consultez DEPANNAGE.md
+
+
+🎉 BONNE UTILISATION !
+═══════════════════════════════════════════════════════════
+
+Fables & Savoir v2.0 — Plateforme éducative révisée
+Pour les écoles primaires tunisiennes 📚✨
